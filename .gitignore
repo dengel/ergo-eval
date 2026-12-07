@@ -10,3 +10,6 @@ data/task-calibration.json
 .DS_Store
 scripts/google-client-secret.json
 scripts/google-token.json
+
+__pycache__/
+*.py[cod]
