@@ -2,6 +2,14 @@
 
 A local-first evaluation and benchmarking dashboard for comparing **Amazon Ergo 1.0**, **GPT**, and **Claude** on quality, latency, token usage, and cost.
 
+![Agent benchmark dashboard showing 50 of 81 attempts passed, run configuration, and a model comparison across saved runs](docs/images/agent-benchmark-dashboard.jpg)
+
+## Published paper
+
+Each of three models attempted the same nine repository tasks three times. Across those 81 attempts, the 95% confidence intervals for success rates overlapped, while Ergo took the longest on average and cost about three times as much per solved task as either GPT or Claude.
+
+Read [Three Coding Agents, 81 Attempts: What I Learned](https://docs.google.com/document/d/132fpcBbNWp_2VzcpQaurhIdUcazsj1M1NN_BYFJOavg/edit?usp=sharing) or explore the [per-task results](RESULTS.md).
+
 ## Quick start
 
 ```bash
