@@ -1,0 +1,12 @@
+{
+  "id": "lru-cache",
+  "title": "Build a TTL-aware LRU cache",
+  "category": "State management",
+  "difficulty": "Medium",
+  "description": "Implement a least-recently-used cache with per-entry expiration, deletion, and safe capacity handling.",
+  "prompt": "You are working in a small Node.js repository. Implement the missing behavior in `src/lru-cache.js`.\n\nThe module exports `class LRUCache`. Its constructor is `new LRUCache(capacity, options)` where `options.now` is an optional clock function returning milliseconds (default `Date.now`). It must provide:\n- `get(key)`: return the value, or `undefined` if absent or expired. A successful read makes the key most recently used.\n- `set(key, value, ttlMs)`: insert or update an entry and make it most recently used. If `ttlMs` is omitted, use `options.defaultTTL` when provided; otherwise the entry does not expire. A non-positive TTL means already expired.\n- `has(key)`: return whether a live entry exists without changing recency.\n- `delete(key)`: return whether a live entry was removed.\n- `size`: number of live entries.\n- `clear()`: remove all entries.\n\nWhen inserting a new key at capacity, evict the least recently used live entry. Expired entries must not count toward capacity and should be purged as needed. Updating an existing key must not increase size. Capacity must be a non-negative integer; if it is invalid, throw `RangeError`. For capacity 0, `set` must not retain anything.\n\nRun public tests with `node --test test/*.test.js`. Hidden tests cover expiry and recency edge cases. Do not modify tests or add dependencies. Reply with a concise summary.",
+  "testCommand": "node --test --test-timeout=15000 --test-reporter=tap test/*.test.js hidden-tests/*.test.js",
+  "timeLimitSeconds": 600,
+  "maxSteps": 30,
+  "maxOutputTokensPerTurn": 32768
+}

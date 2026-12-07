@@ -1,0 +1,12 @@
+{
+  "id": "expression-parser",
+  "title": "Build an expression parser and evaluator",
+  "category": "Parsing & algorithms",
+  "difficulty": "Hard",
+  "description": "Implement a tokenizer, Pratt parser, and safe evaluator for arithmetic, variables, functions, and ternary expressions.",
+  "prompt": "You are working in a Node.js repository. Implement `src/expression.js`, exporting `tokenize(input)`, `parse(input)`, and `evaluate(input, context)`.\n\nThe language must support:\n- Numbers including decimals and exponents; double-quoted strings with escapes; identifiers; booleans `true`/`false`; and `null`.\n- Binary operators with conventional precedence: `||`, `&&`, equality (`==`, `!=`), comparison (`<`, `<=`, `>`, `>=`), addition/subtraction, multiplication/division/modulo. Arithmetic `+` also concatenates when either operand is a string.\n- Unary `!`, `-`, `+`; parentheses; and right-associative ternary `condition ? a : b`.\n- Variables from `context`; dotted property access on plain objects; and calls only to functions explicitly present in `context` (including dotted function properties). Calls must preserve the receiver. Do not use `eval` or `Function`.\n- `==`/`!=` use strict equality. Logical operators short-circuit and return operand values. Ternary short-circuits.\n- Division or modulo by zero throws RangeError. Unknown variables/functions throw ReferenceError. Accessing a property of null/undefined throws TypeError. Invalid syntax throws SyntaxError.\n- `parse` returns an AST using plain objects with `type` fields. `tokenize` returns tokens with `type`, `value`, and numeric `position`.\n\nDo not add dependencies. Run public tests with `node --test test/*.test.js`. Hidden tests cover precedence, short-circuiting, safe calls, and errors. Reply with a concise summary.",
+  "testCommand": "node --test --test-timeout=15000 --test-reporter=tap test/*.test.js hidden-tests/*.test.js",
+  "timeLimitSeconds": 900,
+  "maxSteps": 40,
+  "maxOutputTokensPerTurn": 32768
+}

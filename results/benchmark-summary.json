@@ -1,0 +1,947 @@
+{
+  "run": {
+    "id": "consolidated-mxdh5nxj-1d94b004",
+    "name": "Baseline \u00b7 9-task agent suite \u00b7 3 repetitions",
+    "created_at": "2026-12-07T16:18:25.255Z",
+    "repetitions": 3,
+    "task_ids": [
+      "csv-parser",
+      "debounce",
+      "event-emitter",
+      "expression-parser",
+      "json-patch",
+      "lru-cache",
+      "retry-abort",
+      "semver-range",
+      "token-bucket"
+    ]
+  },
+  "generated_at": "2026-12-07T16:41:40.086578+00:00",
+  "methodology": {
+    "attempts_per_model": 27,
+    "attempts_total": 81,
+    "tasks": 9,
+    "models": {
+      "ergo": {
+        "name": "Amazon Ergo 1.0",
+        "model_id": "global.amazon.ergo-1.0"
+      },
+      "gpt": {
+        "name": "GPT-6.2 Sol",
+        "model_id": "gpt-6.2-sol"
+      },
+      "claude": {
+        "name": "Claude Sonnet 5.5",
+        "model_id": "claude-sonnet-5-5"
+      }
+    },
+    "scoring": "A task is solved only when all public and hidden tests pass.",
+    "isolation": "Docker container per command, network disabled, 1 CPU, 1 GB memory",
+    "ergo_reasoning_effort": "low",
+    "max_output_tokens_per_turn": 32768,
+    "concurrency": 2,
+    "notes": [
+      "One attempt per model per task per repetition.",
+      "Provider connection and harness failures excluded; 54/54 new attempts completed without harness errors.",
+      "Cost estimates use list prices and provider-reported token usage.",
+      "Wilson 95% confidence intervals are included for success rates."
+    ]
+  },
+  "models": {
+    "ergo": {
+      "name": "Amazon Ergo 1.0",
+      "model_id": "global.amazon.ergo-1.0",
+      "attempts": 27,
+      "solved": 15,
+      "success_rate": 0.5555555555555556,
+      "wilson_95_ci": [
+        0.37312719479576884,
+        0.7241440232992717
+      ],
+      "total_cost_usd": 4.389299,
+      "cost_per_success_usd": 0.29261993333333336,
+      "mean_latency_ms": 183164.92592592593,
+      "latency_stddev_ms": 111545.681824818,
+      "mean_output_tokens": 53661.25925925926,
+      "tasks": {
+        "csv-parser": {
+          "title": "Implement a streaming-style CSV parser",
+          "attempts": 3,
+          "solved": 3,
+          "success_rate": 1.0,
+          "mean_latency_ms": 139048.66666666666,
+          "mean_cost_usd": 0.11793466666666667,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 10,
+              "total_tests": 10,
+              "latency_ms": 144837,
+              "cost_usd": 0.11786100000000001
+            },
+            {
+              "passed": true,
+              "passed_tests": 10,
+              "total_tests": 10,
+              "latency_ms": 128596,
+              "cost_usd": 0.10851400000000001
+            },
+            {
+              "passed": true,
+              "passed_tests": 10,
+              "total_tests": 10,
+              "latency_ms": 143713,
+              "cost_usd": 0.12742900000000001
+            }
+          ]
+        },
+        "debounce": {
+          "title": "Implement a robust debounce utility",
+          "attempts": 3,
+          "solved": 3,
+          "success_rate": 1.0,
+          "mean_latency_ms": 139017.33333333334,
+          "mean_cost_usd": 0.13580233333333333,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 8,
+              "total_tests": 8,
+              "latency_ms": 115346,
+              "cost_usd": 0.116379
+            },
+            {
+              "passed": true,
+              "passed_tests": 8,
+              "total_tests": 8,
+              "latency_ms": 129563,
+              "cost_usd": 0.12941
+            },
+            {
+              "passed": true,
+              "passed_tests": 8,
+              "total_tests": 8,
+              "latency_ms": 172143,
+              "cost_usd": 0.16161799999999998
+            }
+          ]
+        },
+        "event-emitter": {
+          "title": "Implement an async event emitter",
+          "attempts": 3,
+          "solved": 0,
+          "success_rate": 0.0,
+          "mean_latency_ms": 178437.66666666666,
+          "mean_cost_usd": 0.134593,
+          "tests": [
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 9,
+              "latency_ms": 336582,
+              "cost_usd": 0.23482599999999998
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 9,
+              "latency_ms": 74459,
+              "cost_usd": 0.072808
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 9,
+              "latency_ms": 124272,
+              "cost_usd": 0.09614500000000001
+            }
+          ]
+        },
+        "expression-parser": {
+          "title": "Build an expression parser and evaluator",
+          "attempts": 3,
+          "solved": 0,
+          "success_rate": 0.0,
+          "mean_latency_ms": 351891.3333333333,
+          "mean_cost_usd": 0.31570233333333336,
+          "tests": [
+            {
+              "passed": false,
+              "passed_tests": 9,
+              "total_tests": 11,
+              "latency_ms": 402177,
+              "cost_usd": 0.27053900000000003
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 11,
+              "latency_ms": 400869,
+              "cost_usd": 0.40464900000000004
+            },
+            {
+              "passed": false,
+              "passed_tests": 9,
+              "total_tests": 11,
+              "latency_ms": 252628,
+              "cost_usd": 0.271919
+            }
+          ]
+        },
+        "json-patch": {
+          "title": "Implement JSON Patch and stable deep merge",
+          "attempts": 3,
+          "solved": 0,
+          "success_rate": 0.0,
+          "mean_latency_ms": 263744.3333333333,
+          "mean_cost_usd": 0.2579,
+          "tests": [
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 10,
+              "latency_ms": 392691,
+              "cost_usd": 0.380145
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 10,
+              "latency_ms": 181737,
+              "cost_usd": 0.187642
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 10,
+              "latency_ms": 216805,
+              "cost_usd": 0.20591299999999998
+            }
+          ]
+        },
+        "lru-cache": {
+          "title": "Build a TTL-aware LRU cache",
+          "attempts": 3,
+          "solved": 3,
+          "success_rate": 1.0,
+          "mean_latency_ms": 52895.666666666664,
+          "mean_cost_usd": 0.042908999999999996,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 9,
+              "total_tests": 9,
+              "latency_ms": 59346,
+              "cost_usd": 0.050813
+            },
+            {
+              "passed": true,
+              "passed_tests": 9,
+              "total_tests": 9,
+              "latency_ms": 55665,
+              "cost_usd": 0.04307
+            },
+            {
+              "passed": true,
+              "passed_tests": 9,
+              "total_tests": 9,
+              "latency_ms": 43676,
+              "cost_usd": 0.03484399999999999
+            }
+          ]
+        },
+        "retry-abort": {
+          "title": "Harden an async retry utility",
+          "attempts": 3,
+          "solved": 3,
+          "success_rate": 1.0,
+          "mean_latency_ms": 63814.0,
+          "mean_cost_usd": 0.04915166666666667,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 7,
+              "total_tests": 7,
+              "latency_ms": 79527,
+              "cost_usd": 0.05881999999999999
+            },
+            {
+              "passed": true,
+              "passed_tests": 7,
+              "total_tests": 7,
+              "latency_ms": 75076,
+              "cost_usd": 0.061642
+            },
+            {
+              "passed": true,
+              "passed_tests": 7,
+              "total_tests": 7,
+              "latency_ms": 36839,
+              "cost_usd": 0.026993000000000003
+            }
+          ]
+        },
+        "semver-range": {
+          "title": "Implement semantic-version range matching",
+          "attempts": 3,
+          "solved": 3,
+          "success_rate": 1.0,
+          "mean_latency_ms": 207809.33333333334,
+          "mean_cost_usd": 0.20574699999999999,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 11,
+              "total_tests": 11,
+              "latency_ms": 230777,
+              "cost_usd": 0.229068
+            },
+            {
+              "passed": true,
+              "passed_tests": 11,
+              "total_tests": 11,
+              "latency_ms": 195039,
+              "cost_usd": 0.19399999999999998
+            },
+            {
+              "passed": true,
+              "passed_tests": 11,
+              "total_tests": 11,
+              "latency_ms": 197612,
+              "cost_usd": 0.19417299999999998
+            }
+          ]
+        },
+        "token-bucket": {
+          "title": "Implement an async token bucket",
+          "attempts": 3,
+          "solved": 0,
+          "success_rate": 0.0,
+          "mean_latency_ms": 251826.0,
+          "mean_cost_usd": 0.2033596666666667,
+          "tests": [
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 9,
+              "latency_ms": 238357,
+              "cost_usd": 0.20822700000000002
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 9,
+              "latency_ms": 342080,
+              "cost_usd": 0.251302
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 9,
+              "latency_ms": 175041,
+              "cost_usd": 0.15055000000000002
+            }
+          ]
+        }
+      }
+    },
+    "gpt": {
+      "name": "GPT-6.2 Sol",
+      "model_id": "gpt-6.2-sol",
+      "attempts": 27,
+      "solved": 17,
+      "success_rate": 0.6296296296296297,
+      "wilson_95_ci": [
+        0.442289046234463,
+        0.7846771293206314
+      ],
+      "total_cost_usd": 1.480078,
+      "cost_per_success_usd": 0.08706341176470589,
+      "mean_latency_ms": 59809.0,
+      "latency_stddev_ms": 27421.436374598503,
+      "mean_output_tokens": 2572.962962962963,
+      "tasks": {
+        "csv-parser": {
+          "title": "Implement a streaming-style CSV parser",
+          "attempts": 3,
+          "solved": 3,
+          "success_rate": 1.0,
+          "mean_latency_ms": 39591.666666666664,
+          "mean_cost_usd": 0.03462133333333334,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 10,
+              "total_tests": 10,
+              "latency_ms": 36215,
+              "cost_usd": 0.034914
+            },
+            {
+              "passed": true,
+              "passed_tests": 10,
+              "total_tests": 10,
+              "latency_ms": 39023,
+              "cost_usd": 0.035086000000000006
+            },
+            {
+              "passed": true,
+              "passed_tests": 10,
+              "total_tests": 10,
+              "latency_ms": 43537,
+              "cost_usd": 0.033864
+            }
+          ]
+        },
+        "debounce": {
+          "title": "Implement a robust debounce utility",
+          "attempts": 3,
+          "solved": 3,
+          "success_rate": 1.0,
+          "mean_latency_ms": 44162.0,
+          "mean_cost_usd": 0.03367733333333334,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 8,
+              "total_tests": 8,
+              "latency_ms": 47202,
+              "cost_usd": 0.041218000000000005
+            },
+            {
+              "passed": true,
+              "passed_tests": 8,
+              "total_tests": 8,
+              "latency_ms": 38479,
+              "cost_usd": 0.027861999999999998
+            },
+            {
+              "passed": true,
+              "passed_tests": 8,
+              "total_tests": 8,
+              "latency_ms": 46805,
+              "cost_usd": 0.031952
+            }
+          ]
+        },
+        "event-emitter": {
+          "title": "Implement an async event emitter",
+          "attempts": 3,
+          "solved": 0,
+          "success_rate": 0.0,
+          "mean_latency_ms": 54114.0,
+          "mean_cost_usd": 0.05200866666666667,
+          "tests": [
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 9,
+              "latency_ms": 51642,
+              "cost_usd": 0.061312000000000005
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 9,
+              "latency_ms": 48710,
+              "cost_usd": 0.050418
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 9,
+              "latency_ms": 61990,
+              "cost_usd": 0.044296
+            }
+          ]
+        },
+        "expression-parser": {
+          "title": "Build an expression parser and evaluator",
+          "attempts": 3,
+          "solved": 0,
+          "success_rate": 0.0,
+          "mean_latency_ms": 101661.66666666667,
+          "mean_cost_usd": 0.09140933333333334,
+          "tests": [
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 11,
+              "latency_ms": 80767,
+              "cost_usd": 0.08251800000000001
+            },
+            {
+              "passed": false,
+              "passed_tests": 9,
+              "total_tests": 11,
+              "latency_ms": 90678,
+              "cost_usd": 0.07351
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 11,
+              "latency_ms": 133540,
+              "cost_usd": 0.1182
+            }
+          ]
+        },
+        "json-patch": {
+          "title": "Implement JSON Patch and stable deep merge",
+          "attempts": 3,
+          "solved": 0,
+          "success_rate": 0.0,
+          "mean_latency_ms": 80790.33333333333,
+          "mean_cost_usd": 0.06936466666666667,
+          "tests": [
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 10,
+              "latency_ms": 75117,
+              "cost_usd": 0.06235
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 10,
+              "latency_ms": 67841,
+              "cost_usd": 0.057398000000000005
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 10,
+              "latency_ms": 99413,
+              "cost_usd": 0.088346
+            }
+          ]
+        },
+        "lru-cache": {
+          "title": "Build a TTL-aware LRU cache",
+          "attempts": 3,
+          "solved": 3,
+          "success_rate": 1.0,
+          "mean_latency_ms": 34535.0,
+          "mean_cost_usd": 0.036738,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 9,
+              "total_tests": 9,
+              "latency_ms": 35975,
+              "cost_usd": 0.042634000000000005
+            },
+            {
+              "passed": true,
+              "passed_tests": 9,
+              "total_tests": 9,
+              "latency_ms": 33253,
+              "cost_usd": 0.038638
+            },
+            {
+              "passed": true,
+              "passed_tests": 9,
+              "total_tests": 9,
+              "latency_ms": 34377,
+              "cost_usd": 0.028942000000000002
+            }
+          ]
+        },
+        "retry-abort": {
+          "title": "Harden an async retry utility",
+          "attempts": 3,
+          "solved": 3,
+          "success_rate": 1.0,
+          "mean_latency_ms": 25704.333333333332,
+          "mean_cost_usd": 0.025116,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 7,
+              "total_tests": 7,
+              "latency_ms": 23332,
+              "cost_usd": 0.023798
+            },
+            {
+              "passed": true,
+              "passed_tests": 7,
+              "total_tests": 7,
+              "latency_ms": 25506,
+              "cost_usd": 0.02452
+            },
+            {
+              "passed": true,
+              "passed_tests": 7,
+              "total_tests": 7,
+              "latency_ms": 28275,
+              "cost_usd": 0.02703
+            }
+          ]
+        },
+        "semver-range": {
+          "title": "Implement semantic-version range matching",
+          "attempts": 3,
+          "solved": 3,
+          "success_rate": 1.0,
+          "mean_latency_ms": 84226.33333333333,
+          "mean_cost_usd": 0.08837666666666666,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 11,
+              "total_tests": 11,
+              "latency_ms": 81550,
+              "cost_usd": 0.105032
+            },
+            {
+              "passed": true,
+              "passed_tests": 11,
+              "total_tests": 11,
+              "latency_ms": 71318,
+              "cost_usd": 0.061612
+            },
+            {
+              "passed": true,
+              "passed_tests": 11,
+              "total_tests": 11,
+              "latency_ms": 99811,
+              "cost_usd": 0.098486
+            }
+          ]
+        },
+        "token-bucket": {
+          "title": "Implement an async token bucket",
+          "attempts": 3,
+          "solved": 2,
+          "success_rate": 0.6666666666666666,
+          "mean_latency_ms": 73495.66666666667,
+          "mean_cost_usd": 0.062047333333333336,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 9,
+              "total_tests": 9,
+              "latency_ms": 57765,
+              "cost_usd": 0.055
+            },
+            {
+              "passed": true,
+              "passed_tests": 9,
+              "total_tests": 9,
+              "latency_ms": 75737,
+              "cost_usd": 0.06753200000000001
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 9,
+              "latency_ms": 86985,
+              "cost_usd": 0.06361
+            }
+          ]
+        }
+      }
+    },
+    "claude": {
+      "name": "Claude Sonnet 5.5",
+      "model_id": "claude-sonnet-5-5",
+      "attempts": 27,
+      "solved": 18,
+      "success_rate": 0.6666666666666666,
+      "wilson_95_ci": [
+        0.47824419872105484,
+        0.8135694555640665
+      ],
+      "total_cost_usd": 1.84006,
+      "cost_per_success_usd": 0.10222555555555556,
+      "mean_latency_ms": 26895.333333333332,
+      "latency_stddev_ms": 9932.598285056518,
+      "mean_output_tokens": 3810.6666666666665,
+      "tasks": {
+        "csv-parser": {
+          "title": "Implement a streaming-style CSV parser",
+          "attempts": 3,
+          "solved": 3,
+          "success_rate": 1.0,
+          "mean_latency_ms": 27342.0,
+          "mean_cost_usd": 0.07889266666666667,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 10,
+              "total_tests": 10,
+              "latency_ms": 21772,
+              "cost_usd": 0.052335999999999994
+            },
+            {
+              "passed": true,
+              "passed_tests": 10,
+              "total_tests": 10,
+              "latency_ms": 34556,
+              "cost_usd": 0.111646
+            },
+            {
+              "passed": true,
+              "passed_tests": 10,
+              "total_tests": 10,
+              "latency_ms": 25698,
+              "cost_usd": 0.072696
+            }
+          ]
+        },
+        "debounce": {
+          "title": "Implement a robust debounce utility",
+          "attempts": 3,
+          "solved": 3,
+          "success_rate": 1.0,
+          "mean_latency_ms": 20651.666666666668,
+          "mean_cost_usd": 0.04594733333333333,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 8,
+              "total_tests": 8,
+              "latency_ms": 20644,
+              "cost_usd": 0.047972
+            },
+            {
+              "passed": true,
+              "passed_tests": 8,
+              "total_tests": 8,
+              "latency_ms": 21719,
+              "cost_usd": 0.046664000000000004
+            },
+            {
+              "passed": true,
+              "passed_tests": 8,
+              "total_tests": 8,
+              "latency_ms": 19592,
+              "cost_usd": 0.043205999999999994
+            }
+          ]
+        },
+        "event-emitter": {
+          "title": "Implement an async event emitter",
+          "attempts": 3,
+          "solved": 0,
+          "success_rate": 0.0,
+          "mean_latency_ms": 24769.0,
+          "mean_cost_usd": 0.061414666666666666,
+          "tests": [
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 9,
+              "latency_ms": 27776,
+              "cost_usd": 0.071132
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 9,
+              "latency_ms": 21871,
+              "cost_usd": 0.052462
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 9,
+              "latency_ms": 24660,
+              "cost_usd": 0.060649999999999996
+            }
+          ]
+        },
+        "expression-parser": {
+          "title": "Build an expression parser and evaluator",
+          "attempts": 3,
+          "solved": 0,
+          "success_rate": 0.0,
+          "mean_latency_ms": 40644.666666666664,
+          "mean_cost_usd": 0.10234866666666666,
+          "tests": [
+            {
+              "passed": false,
+              "passed_tests": 9,
+              "total_tests": 11,
+              "latency_ms": 39953,
+              "cost_usd": 0.09809799999999999
+            },
+            {
+              "passed": false,
+              "passed_tests": 9,
+              "total_tests": 11,
+              "latency_ms": 39596,
+              "cost_usd": 0.10207999999999999
+            },
+            {
+              "passed": false,
+              "passed_tests": 10,
+              "total_tests": 11,
+              "latency_ms": 42385,
+              "cost_usd": 0.10686799999999999
+            }
+          ]
+        },
+        "json-patch": {
+          "title": "Implement JSON Patch and stable deep merge",
+          "attempts": 3,
+          "solved": 0,
+          "success_rate": 0.0,
+          "mean_latency_ms": 34999.0,
+          "mean_cost_usd": 0.102068,
+          "tests": [
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 10,
+              "latency_ms": 32913,
+              "cost_usd": 0.089942
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 10,
+              "latency_ms": 28970,
+              "cost_usd": 0.07122400000000001
+            },
+            {
+              "passed": false,
+              "passed_tests": 8,
+              "total_tests": 10,
+              "latency_ms": 43114,
+              "cost_usd": 0.145038
+            }
+          ]
+        },
+        "lru-cache": {
+          "title": "Build a TTL-aware LRU cache",
+          "attempts": 3,
+          "solved": 3,
+          "success_rate": 1.0,
+          "mean_latency_ms": 11866.333333333334,
+          "mean_cost_usd": 0.032919333333333335,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 9,
+              "total_tests": 9,
+              "latency_ms": 12215,
+              "cost_usd": 0.0334
+            },
+            {
+              "passed": true,
+              "passed_tests": 9,
+              "total_tests": 9,
+              "latency_ms": 11958,
+              "cost_usd": 0.033066
+            },
+            {
+              "passed": true,
+              "passed_tests": 9,
+              "total_tests": 9,
+              "latency_ms": 11426,
+              "cost_usd": 0.032292
+            }
+          ]
+        },
+        "retry-abort": {
+          "title": "Harden an async retry utility",
+          "attempts": 3,
+          "solved": 3,
+          "success_rate": 1.0,
+          "mean_latency_ms": 15043.0,
+          "mean_cost_usd": 0.034079333333333336,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 7,
+              "total_tests": 7,
+              "latency_ms": 14943,
+              "cost_usd": 0.031598
+            },
+            {
+              "passed": true,
+              "passed_tests": 7,
+              "total_tests": 7,
+              "latency_ms": 15541,
+              "cost_usd": 0.037832000000000005
+            },
+            {
+              "passed": true,
+              "passed_tests": 7,
+              "total_tests": 7,
+              "latency_ms": 14645,
+              "cost_usd": 0.032808000000000004
+            }
+          ]
+        },
+        "semver-range": {
+          "title": "Implement semantic-version range matching",
+          "attempts": 3,
+          "solved": 3,
+          "success_rate": 1.0,
+          "mean_latency_ms": 33592.666666666664,
+          "mean_cost_usd": 0.08710533333333333,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 11,
+              "total_tests": 11,
+              "latency_ms": 32644,
+              "cost_usd": 0.083788
+            },
+            {
+              "passed": true,
+              "passed_tests": 11,
+              "total_tests": 11,
+              "latency_ms": 35104,
+              "cost_usd": 0.090526
+            },
+            {
+              "passed": true,
+              "passed_tests": 11,
+              "total_tests": 11,
+              "latency_ms": 33030,
+              "cost_usd": 0.087002
+            }
+          ]
+        },
+        "token-bucket": {
+          "title": "Implement an async token bucket",
+          "attempts": 3,
+          "solved": 3,
+          "success_rate": 1.0,
+          "mean_latency_ms": 33149.666666666664,
+          "mean_cost_usd": 0.06857799999999999,
+          "tests": [
+            {
+              "passed": true,
+              "passed_tests": 9,
+              "total_tests": 9,
+              "latency_ms": 40386,
+              "cost_usd": 0.072126
+            },
+            {
+              "passed": true,
+              "passed_tests": 9,
+              "total_tests": 9,
+              "latency_ms": 32648,
+              "cost_usd": 0.07650399999999999
+            },
+            {
+              "passed": true,
+              "passed_tests": 9,
+              "total_tests": 9,
+              "latency_ms": 26415,
+              "cost_usd": 0.057104
+            }
+          ]
+        }
+      }
+    }
+  },
+  "overall": {
+    "total_cost_usd": 7.709437,
+    "note": "Three attempts per model per task; aggregate success rates are across 27 attempts per model."
+  }
+}

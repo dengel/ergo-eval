@@ -1,0 +1,12 @@
+{
+  "id": "json-patch",
+  "title": "Implement JSON Patch and stable deep merge",
+  "category": "Data transformation",
+  "difficulty": "Hard",
+  "description": "Implement RFC-style JSON Patch operations plus deterministic deep merge with replace, delete, and array semantics.",
+  "prompt": "You are working in a Node.js repository. Complete `src/json-patch.js`, exporting `applyPatch(document, operations)` and `merge(target, source)`.\n\n`applyPatch` must support operations `add`, `remove`, `replace`, `move`, `copy`, and `test`, using JSON Pointer paths (RFC 6901). It must:\n- Decode `~0` and `~1` escapes and support the root path `\"\"`.\n- For objects, `add` sets a key and `replace` requires an existing key; `remove` requires an existing key.\n- For arrays, `add` inserts at an index or appends with `-`; `replace` and `remove` require a valid index. Indices must be canonical non-negative integers.\n- `move` removes from `from` then adds at `path`; `copy` deep-clones the value before adding.\n- `test` deep-compares values and throws `Error` on mismatch. Other operations throw on invalid paths.\n- Never mutate the input document; return a new value. Unchanged branches may be shared.\n- Setting a value at path `\"\"` replaces the root.\n\n`merge(target, source)` must return a deterministic deep merge:\n- Plain objects merge recursively; arrays and non-plain values are replaced by a deep clone of source.\n- A source key with value `undefined` deletes that key from the result.\n- Do not mutate either input.\n\nDo not add dependencies. Run public tests with `node --test test/*.test.js`. Hidden tests cover root paths, array indexes, escaping, moves, and prototype-pollution safety. Reply with a concise summary.",
+  "testCommand": "node --test --test-timeout=15000 --test-reporter=tap test/*.test.js hidden-tests/*.test.js",
+  "timeLimitSeconds": 900,
+  "maxSteps": 40,
+  "maxOutputTokensPerTurn": 32768
+}

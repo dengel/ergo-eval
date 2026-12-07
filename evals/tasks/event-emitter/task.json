@@ -1,0 +1,12 @@
+{
+  "id": "event-emitter",
+  "title": "Implement an async event emitter",
+  "category": "Concurrency",
+  "difficulty": "Medium",
+  "description": "Implement an event emitter with once listeners, wildcard events, async waits, error events, and safe mutation during dispatch.",
+  "prompt": "You are working in a Node.js repository. Implement `src/emitter.js`, exporting `class EventEmitter`.\n\nRequired API:\n- `on(type, listener)` and `addListener` (alias): subscribe and return `this`.\n- `once(type, listener)`: subscribe for one invocation. The wrapper must preserve `listener` as `.listener`.\n- `off(type, listener)` and `removeListener` (alias): remove one matching registration (the most recent matching one) and return `this`.\n- `removeAllListeners(type?)`: remove all listeners for a type, or all types when omitted.\n- `listeners(type)` and `rawListeners(type)`: return copies. `listeners` returns original callbacks for once wrappers; `rawListeners` returns actual wrappers.\n- `listenerCount(type)`.\n- `emit(type, ...args)`: invoke listeners synchronously in registration order with `this` bound to the emitter. Mutating listeners during emit must not affect the current dispatch. Return true if listeners existed.\n- `emitAsync(type, ...args)`: invoke listeners in order, awaiting returned promises sequentially; returns a promise resolving to whether listeners existed.\n- `waitFor(type, options)`: return a promise for the next emitted args. Resolve with a single argument directly, or an array for multiple args. Support `options.signal` for cancellation and `options.timeout` milliseconds, rejecting with Error named `AbortError` for abort and `TimeoutError` for timeout.\n- `eventNames()`: array of types with listeners.\n\nIf an `error` event is emitted with no listeners, throw the first argument (or Error if absent). Do not add dependencies. Run public tests with `node --test test/*.test.js`. Hidden tests cover mutation, once removal, and waitFor cancellation. Reply with a concise summary.",
+  "testCommand": "node --test --test-timeout=15000 --test-reporter=tap test/*.test.js hidden-tests/*.test.js",
+  "timeLimitSeconds": 600,
+  "maxSteps": 30,
+  "maxOutputTokensPerTurn": 32768
+}

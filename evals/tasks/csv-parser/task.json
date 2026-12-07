@@ -1,0 +1,12 @@
+{
+  "id": "csv-parser",
+  "title": "Implement a streaming-style CSV parser",
+  "category": "Parsing & data",
+  "difficulty": "Medium",
+  "description": "Implement RFC-style CSV parsing with quoted fields, escaped quotes, embedded newlines, uneven rows, and serialization.",
+  "prompt": "You are working in a Node.js repository. Complete `src/csv.js`, exporting `parse(text, options)` and `stringify(rows, options)`.\n\n`parse` requirements:\n- Support comma delimiters by default and `options.delimiter` for one character.\n- Double quotes escape fields containing delimiters, quotes, CR, or LF. `\"\"` inside a quoted field represents one quote.\n- Support CRLF and LF line endings, including newlines inside quoted fields.\n- Preserve empty fields and do not treat whitespace as special.\n- Return an array of row arrays. Empty input returns `[]`. A trailing line ending does not create an extra empty row.\n- Malformed input with an unterminated quote must throw `SyntaxError`.\n- `options.skipEmptyLines` when true skips rows that consist of a single empty field (but not rows with multiple empty fields).\n- `options.columns` when true returns objects keyed by the first row, with later rows mapped by index. Duplicate headers keep the last value; missing values become `undefined`.\n\n`stringify(rows, options)`:\n- Accept arrays or objects. For objects, emit a header row first, using `options.columns` when supplied, otherwise union keys in first-seen order, followed by one data row per object.\n- Quote only fields that need quoting (delimiter, quote, CR/LF), escaping quotes by doubling. Join with `\n` and add a trailing newline unless `options.trailingNewline === false`. Null/undefined become empty fields.\n\nDo not add dependencies. Run public tests with `node --test test/*.test.js`. Hidden tests cover multiline fields, CRLF, malformed quotes, and object output. Reply with a concise summary.",
+  "testCommand": "node --test --test-timeout=15000 --test-reporter=tap test/*.test.js hidden-tests/*.test.js",
+  "timeLimitSeconds": 600,
+  "maxSteps": 30,
+  "maxOutputTokensPerTurn": 32768
+}

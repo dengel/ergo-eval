@@ -1,0 +1,12 @@
+{
+  "id": "semver-range",
+  "title": "Implement semantic-version range matching",
+  "category": "Parsing & compatibility",
+  "difficulty": "Hard",
+  "description": "Implement semantic-version parsing and range matching with caret, tilde, comparators, wildcards, and prerelease rules.",
+  "prompt": "You are working in a Node.js repository. Complete `src/semver.js`, which exports `parse(version)`, `satisfies(version, range)`, and `maxSatisfying(versions, range)`.\n\nRequirements:\n- Versions have `major.minor.patch` numeric identifiers with no leading zeroes, optional `-prerelease` dot identifiers, and optional `+build` metadata. Invalid versions throw `TypeError`.\n- Build metadata is ignored for precedence. Numeric prerelease identifiers have lower precedence than non-numeric identifiers and compare numerically; non-numeric identifiers compare lexically. A release has higher precedence than its prerelease.\n- `satisfies` supports: exact versions; `*` and empty ranges; comparator sets separated by spaces (`>=1.2.3 <2.0.0`, `=1.2.3`); hyphen ranges (`1.2.3 - 2.3.4`); caret (`^1.2.3`, `^0.2.3`, `^0.0.3`); tilde (`~1.2.3`, `~1.2`); and x-ranges (`1.x`, `1.2.x`, `1`, `1.2`).\n- A prerelease version only satisfies a range if at least one comparator in that range has the same major, minor, and patch and includes a prerelease. `1.2.3-beta` does not satisfy `>=1.2.3` or `*`, but does satisfy `>=1.2.3-alpha`.\n- `maxSatisfying` returns the highest original version string satisfying the range, or `null`.\n\nDo not add dependencies. Run public tests with `node --test test/*.test.js`. Hidden tests cover prerelease precedence, partial ranges, and invalid input. Reply with a concise summary.",
+  "testCommand": "node --test --test-timeout=15000 --test-reporter=tap test/*.test.js hidden-tests/*.test.js",
+  "timeLimitSeconds": 900,
+  "maxSteps": 40,
+  "maxOutputTokensPerTurn": 32768
+}

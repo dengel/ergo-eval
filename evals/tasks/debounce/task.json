@@ -1,0 +1,12 @@
+{
+  "id": "debounce",
+  "title": "Implement a robust debounce utility",
+  "category": "Timing & async",
+  "difficulty": "Medium",
+  "description": "Implement leading/trailing debounce with cancellation, flush, pending state, maxWait, and correct this/argument handling.",
+  "prompt": "You are working in a Node.js repository. Complete `src/debounce.js`, exporting `debounce(fn, wait, options)`.\n\nThe returned function must:\n- Delay invoking `fn` until `wait` milliseconds have elapsed since the last call, using trailing behavior by default.\n- Preserve the latest `this` and arguments. If called as a method, invoke `fn` with the latest receiver.\n- Support `options.leading` to invoke immediately on the first call in a burst, and `options.trailing` to invoke at the end. If both are false, return `undefined` and never invoke.\n- Support `options.maxWait`: if calls keep arriving, invoke no later than `maxWait` milliseconds after the first call in the burst. With leading enabled, maxWait applies to subsequent trailing invocation.\n- Return the last result from an invoked `fn`, including during pending calls.\n- Expose `.cancel()`, which prevents pending calls, clears timers, and resets state.\n- Expose `.flush()`, which immediately invokes a pending trailing call if any and returns its result; after leading-only calls there is nothing to flush.\n- Expose `.pending()`, which returns whether a trailing call is scheduled.\n\nUse global timers. Do not add dependencies. Run public tests with `node --test test/*.test.js`. Hidden tests cover maxWait, this, cancel, and flush. Reply with a concise summary.",
+  "testCommand": "node --test --test-timeout=15000 --test-reporter=tap test/*.test.js hidden-tests/*.test.js",
+  "timeLimitSeconds": 600,
+  "maxSteps": 30,
+  "maxOutputTokensPerTurn": 32768
+}

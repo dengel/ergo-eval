@@ -1,0 +1,10 @@
+node_modules
+.next
+.env*.local
+data/runs.json
+data/agent-runs.json
+data/agent-runs/
+data/task-calibration.json
+*.log
+*.tsbuildinfo
+.DS_Store

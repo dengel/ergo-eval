@@ -1,0 +1,12 @@
+{
+  "id": "token-bucket",
+  "title": "Implement an async token bucket",
+  "category": "Concurrency",
+  "difficulty": "Hard",
+  "description": "Implement a fair asynchronous token bucket with cancellation, refunds, and dynamic refill behavior.",
+  "prompt": "You are working in a Node.js repository. Implement `src/token-bucket.js`, exporting `class TokenBucket`.\n\n`new TokenBucket(capacity, refillPerSecond, options)` where `options.now` returns milliseconds and `options.setTimeout`/`options.clearTimeout` are optional timer functions (defaults to globals). It must provide:\n- `available`: current whole/fractional tokens after refill, capped at capacity.\n- `tryRemove(amount)`: synchronously remove `amount` tokens if available; return boolean. Validate that amount is finite and > 0, else throw RangeError.\n- `remove(amount, options)`: async, resolves when tokens are acquired. It must wait fairly in FIFO order across concurrent callers. Support `options.signal` (AbortSignal) to cancel waiting; reject with the abort reason, or an Error named `AbortError` if there is no reason. Cancellation must not consume tokens or block later waiters.\n- `refund(amount)`: return up to `amount` previously acquired tokens, capped at capacity.\n\nTokens refill continuously based on elapsed time. Timers must be cleaned up when no waiters remain. Do not add dependencies. Run public tests with `node --test test/*.test.js`. Hidden tests cover fairness, cancellation, and refund edge cases. Reply with a concise summary.",
+  "testCommand": "node --test --test-timeout=15000 --test-reporter=tap test/*.test.js hidden-tests/*.test.js",
+  "timeLimitSeconds": 900,
+  "maxSteps": 40,
+  "maxOutputTokensPerTurn": 32768
+}

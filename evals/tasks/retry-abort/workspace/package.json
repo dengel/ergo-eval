@@ -1,0 +1,9 @@
+{
+  "name": "retry-abort-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test --test-reporter=spec test/*.test.js"
+  }
+}

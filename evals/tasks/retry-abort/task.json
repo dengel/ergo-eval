@@ -1,0 +1,12 @@
+{
+  "id": "retry-abort",
+  "title": "Harden an async retry utility",
+  "category": "Async control flow",
+  "difficulty": "Medium",
+  "description": "Implement cancellation, abortable delays, and callback failure semantics while preserving retry behavior.",
+  "prompt": "You are working in a small Node.js repository. Harden `src/retry.js` to satisfy the documented behavior below. Keep the implementation dependency-free and preserve the existing CommonJS export.\n\nRequired behavior:\n1. `retry(operation, options)` calls `operation(attempt)`, where `attempt` starts at 0.\n2. `options.retries` is the number of retries after the initial call (default 2). `options.delayMs` is a fixed delay before each retry (default 25).\n3. `options.onRetry(error, retryNumber, delayMs)`, when provided, runs before each retry. Retry numbers start at 1. If it throws, reject immediately with that error and do not call the operation again.\n4. If `options.signal` is an AbortSignal that is already aborted, reject with its abort reason without calling the operation. If it aborts during a retry delay, reject promptly with the abort reason and do not make another attempt.\n5. If an abort has no explicit reason, reject with an error whose name is `AbortError`.\n6. Return the first successful operation result. After retries are exhausted, throw the final operation error.\n\nInspect the repository and run the public tests with `node --test test/*.test.js`. Hidden tests will also verify the cancellation behavior. Do not modify the tests. Do not install dependencies or use the network. When you are done, reply with a concise summary of your changes.",
+  "testCommand": "node --test --test-timeout=15000 --test-reporter=tap test/*.test.js hidden-tests/*.test.js",
+  "timeLimitSeconds": 600,
+  "maxSteps": 30,
+  "maxOutputTokensPerTurn": 32768
+}
