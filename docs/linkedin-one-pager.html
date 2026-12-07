@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Ergo vs GPT vs Claude</title><style>
+body { font-family: Arial, sans-serif; max-width: 760px; margin: 40px auto; color:#202124; line-height:1.5; }
+h1 { font-size: 26px; line-height:1.25; margin-bottom: 8px; }
+h2 { font-size: 18px; margin-top: 24px; }
+p, li { font-size: 13px; }
+table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 13px; }
+th, td { border: 1px solid #dadce0; padding: 8px 10px; text-align: left; }
+th { background: #f1f3f4; }
+strong { color:#174ea6; }
+</style></head><body><h1>Ergo 1.0 vs GPT-6.2 Sol vs Claude Sonnet 5.5: What 81 Coding-Agent Attempts Revealed</h1>
+<p>I built a local evaluation harness to compare Amazon Ergo 1.0, OpenAI GPT-6.2 Sol, and Anthropic Claude Sonnet 5.5 on repository-level coding tasks—not one-shot prompts.</p>
+<p>Each model worked in an isolated Docker workspace with the same file and shell tools, task instructions, time budget, and token budget. Hidden tests were injected only after the model finished. I ran 9 tasks × 3 models × 3 repetitions = <strong>81 attempts</strong>.</p>
+<h2>Results</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th style="text-align: right;">Solved</th>
+<th style="text-align: right;">Success rate</th>
+<th style="text-align: right;">Cost / success</th>
+<th style="text-align: right;">Avg. latency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Claude Sonnet 5.5</strong></td>
+<td style="text-align: right;">18/27</td>
+<td style="text-align: right;"><strong>66.7%</strong></td>
+<td style="text-align: right;">$0.102</td>
+<td style="text-align: right;"><strong>26.9s</strong></td>
+</tr>
+<tr>
+<td><strong>GPT-6.2 Sol</strong></td>
+<td style="text-align: right;">17/27</td>
+<td style="text-align: right;">63.0%</td>
+<td style="text-align: right;"><strong>$0.087</strong></td>
+<td style="text-align: right;">59.8s</td>
+</tr>
+<tr>
+<td><strong>Ergo 1.0</strong></td>
+<td style="text-align: right;">15/27</td>
+<td style="text-align: right;">55.6%</td>
+<td style="text-align: right;">$0.293</td>
+<td style="text-align: right;">183.2s</td>
+</tr>
+</tbody>
+</table>
+<h3>What separated the models</h3>
+<p>All three models solved retry handling, LRU caching, debounce, CSV parsing, and semantic-version ranges in every attempt.</p>
+<p>The differences showed up on harder stateful and parsing work:</p>
+<ul>
+<li><strong>Token bucket / async scheduling:</strong> Claude 3/3, GPT 2/3, Ergo 0/3.</li>
+<li><strong>Event emitter:</strong> 0/3 for all three.</li>
+<li><strong>JSON Patch / deep merge:</strong> 0/3 for all three.</li>
+<li><strong>Expression parser / evaluator:</strong> 0/3 for all three.</li>
+</ul>
+<h2>My takeaways</h2>
+<ol>
+<li><strong>Basic coding is table stakes.</strong> Frontier models are increasingly hard to separate with short, deterministic tasks.</li>
+<li><strong>Agent efficiency matters.</strong> Ergo’s higher output-token usage increased latency and cost in this harness; a fair comparison has to measure success, time, and spend together.</li>
+<li><strong>Reliability beats a single demo.</strong> Three repetitions exposed consistent task-level patterns that one run would have missed.</li>
+<li><strong>Hard tasks need scrutiny.</strong> A universal 0/3 may indicate genuine difficulty—or ambiguity in the task. The harness makes that inspectable through raw traces and test output.</li>
+</ol>
+<p>This is a small, deterministic Node.js benchmark rather than a comprehensive production-code evaluation. The sample size is modest, so overlapping confidence intervals matter more than small rank differences.</p>
+<p>I’ve open-sourced the harness, task fixtures, and results. The dashboard includes tool traces, hidden-test output, token/latency/cost metrics, calibration tooling, and per-task reliability.</p>
+<p><strong>Repository:</strong> https://github.com/dengel/ergo-eval<br />
+<strong>Detailed results:</strong> <code>RESULTS.md</code> and <code>results/benchmark-summary.json</code></p>
+<h1>AI #LLM #CodingAgents #Benchmarking #Ergo #GPT #Claude #SoftwareEngineering</h1></body></html>

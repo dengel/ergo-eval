@@ -8,3 +8,5 @@ data/task-calibration.json
 *.log
 *.tsbuildinfo
 .DS_Store
+scripts/google-client-secret.json
+scripts/google-token.json
